@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-# setup_runpod_torch280_env.sh
+# setup_multi-turn-runpod-torch280.sh
 #
 # runpod/pytorch:2.2.0-cu1320-torch280-ubuntu2404 이미지의 Python 환경을
 # Docker 없이 uv로 "같은 버전 그대로" Lambda GPU 인스턴스에 설치합니다.
@@ -14,12 +14,12 @@
 #   - Lambda 기본 JupyterLab 커널로 등록
 #
 # 사용법 (Lambda JupyterLab 터미널 또는 SSH, ubuntu 사용자로):
-#   bash setup_runpod_torch280_env.sh
+#   bash setup_multi-turn-runpod-torch280.sh
 #
 # 옵션 (필요할 때만, 환경변수로 지정):
-#   ENV_DIR=...            가상환경 위치 (기본: ~/envs/runpod-torch280)
+#   ENV_DIR=...            가상환경 위치 (기본: ~/envs/multi-turn-runpod-torch280)
 #                          Persistent Filesystem에 두면 인스턴스를 지워도 남습니다.
-#                          예) ENV_DIR=/lambda/nfs/<이름>/envs/runpod-torch280
+#                          예) ENV_DIR=/lambda/nfs/<이름>/envs/multi-turn-runpod-torch280
 #   INSTALL_APT=0          apt 패키지 설치 건너뛰기 (기본: 1)
 #   INSTALL_CUDA_TOOLKIT=1 CUDA 13.2 툴킷(nvcc)과 cuDNN 9.20도 설치 (기본: 0)
 #                          torch 실행에는 필요 없음. CUDA 확장을 직접 컴파일할 때만 필요.
@@ -28,14 +28,14 @@
 # =============================================================================
 set -euo pipefail
 
-ENV_DIR="${ENV_DIR:-$HOME/envs/runpod-torch280}"
+ENV_DIR="${ENV_DIR:-$HOME/envs/multi-turn-runpod-torch280}"
 INSTALL_APT="${INSTALL_APT:-1}"
 INSTALL_CUDA_TOOLKIT="${INSTALL_CUDA_TOOLKIT:-0}"
 
 PY_VERSION="3.12.3"
 TORCH_INDEX="https://download.pytorch.org/whl/cu129"
-KERNEL_NAME="runpod-torch280"
-KERNEL_DISPLAY="PyTorch 2.8 (runpod torch280 환경)"
+KERNEL_NAME="multi-turn-runpod-torch280"
+KERNEL_DISPLAY="PyTorch 2.8 (multi-turn-runpod-torch280)"
 
 log()  { printf '\n\033[1;34m==> %s\033[0m\n' "$*"; }
 warn() { printf '\033[1;33m[주의] %s\033[0m\n' "$*"; }
@@ -301,10 +301,10 @@ if [ -n "$CUDA_HOME_DIR" ]; then
   ENV_VARS+=("CUDA_HOME=$CUDA_HOME_DIR")
 fi
 ACTIVATE="$ENV_DIR/bin/activate"
-if ! grep -q '# runpod-torch280 env' "$ACTIVATE"; then
+if ! grep -q '# multi-turn-runpod-torch280 env' "$ACTIVATE"; then
   {
     echo ''
-    echo '# runpod-torch280 env'
+    echo '# multi-turn-runpod-torch280 env'
     for kv in "${ENV_VARS[@]}"; do echo "export $kv"; done
     if [ -n "$CUDA_HOME_DIR" ]; then
       echo "export PATH=\"$CUDA_HOME_DIR/bin:\$PATH\""
